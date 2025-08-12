@@ -6,6 +6,7 @@ function Home() {
   const [currentStep, setCurrentStep] = useState(1);
   const [time, setTime] = useState(0.0);
   const [isGameOver, setIsGameOver] = useState(false);
+  const [isWin, setIsWin] = useState(false);
   const [autoPlay, setAutoPlay] = useState(false);
   const [completedPoints, setCompletedPoints] = useState(new Set());
   const [hiddenPoints, setHiddenPoints] = useState(new Set());
@@ -26,6 +27,7 @@ function Home() {
     setCurrentStep(1);
     setTime(0.0);
     setIsGameOver(false);
+    setIsWin(false);
     setCompletedPoints(new Set());
     setHiddenPoints(new Set());
     setCountdowns({});
@@ -83,7 +85,7 @@ function Home() {
                 if (id === numPoints && completedPoints.size === numPoints) {
                   setTime((prev) => prev + (3.0 - pointElapsed));
                   setIsGameOver(true);
-                  // Kích hoạt hiệu ứng pháo hoa
+                  setIsWin(true);
                   createFireworks();
                 }
               }
@@ -186,7 +188,6 @@ function Home() {
       createParticle(x, y);
     }
 
-    // Xóa fireworks container sau khi hiệu ứng kết thúc
     setTimeout(() => {
       fireworks.remove();
     }, 3000);
@@ -210,7 +211,8 @@ function Home() {
 
       <div className="mb-4">
         {gameStarted && <p>Time: {time.toFixed(1)}s</p>}
-        {isGameOver && <p className="text-red-500">Game Over!</p>}
+        {isWin && <p className="text-green-500">ALL CLEARED</p>}
+        {isGameOver && !isWin && <p className="text-red-500">Game Over!</p>}
       </div>
 
       <div className="mb-4">
