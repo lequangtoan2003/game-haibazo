@@ -309,6 +309,9 @@ function Home() {
             );
           })}
       </div>
+      <p style={{ display: currentStep === numPoints + 1 ? "none" : "block" }}>
+        Next: {currentStep}
+      </p>
     </div>
   );
 }
