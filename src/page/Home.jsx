@@ -14,6 +14,7 @@ function Home() {
   const [stepStartTime, setStepStartTime] = useState(null);
   const [gameStarted, setGameStarted] = useState(false);
 
+  const isSmallScreen = window.matchMedia("(max-width: 1550px)").matches;
   const generatePoints = (n) => {
     const newPoints = [];
     for (let i = 1; i <= n; i++) {
@@ -245,7 +246,7 @@ function Home() {
         )}
       </div>
 
-      <div className="relative w-[600px] h-[600px] bg-white border border-black overflow-auto">
+      <div className="relative w-[600px] h-[600px] bg-white border border-black overflow-auto mb-6">
         <style>{`
           .fade-out {
             transition: opacity 0.1s linear;
@@ -309,7 +310,15 @@ function Home() {
             );
           })}
       </div>
-      <p style={{ display: currentStep === numPoints + 1 ? "none" : "block" }}>
+      <p
+        style={{
+          display:
+            currentStep === numPoints + 1 || !autoPlay ? "none" : "block",
+          position: "fixed",
+          bottom: isSmallScreen ? "70px" : "80px",
+          left: "50%",
+        }}
+      >
         Next: {currentStep}
       </p>
     </div>
